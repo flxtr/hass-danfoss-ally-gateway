@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest
+from conftest import device_info_value
 
 from custom_components.danfoss_ally_gateway.const import (
     DOMAIN,
@@ -44,7 +45,9 @@ class TestProgrammingModeSelect:
             subentry_id="sub1",
         )
         assert entity.device_info is not None
-        assert (DOMAIN, "entry1_sub1") in entity.device_info["identifiers"]  # type: ignore[typeddict]
+        assert (DOMAIN, "entry1_sub1") in device_info_value(
+            entity.device_info, "identifiers"
+        )
 
     @pytest.mark.asyncio
     async def test_select_option_schedule(self, hass, mock_backend, subentry_data):

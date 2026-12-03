@@ -238,3 +238,13 @@ def make_config_entry_data(
     if backend == BACKEND_Z2M:
         data[CONF_MQTT_BASE_TOPIC] = mqtt_base_topic
     return data
+
+
+# ── Device Info helper ────────────────────────────────────────────────
+
+
+def device_info_value(device_info, key: str):
+    """Read a DeviceInfo field on HA 2026.11 (TypeDict) and 2026.12+ (dataclass)."""
+    if hasattr(device_info, key):
+        return getattr(device_info, key)
+    return device_info[key]

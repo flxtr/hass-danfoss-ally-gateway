@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from conftest import device_info_value
 from homeassistant.components.climate.const import (
     PRESET_NONE,
     ClimateEntityFeature,
@@ -54,7 +55,9 @@ class TestClimateEntityCreation:
         coord = RoomCoordinator(hass, mock_backend, subentry_data)
         entity = create_room_entities(coord, "entry1", "sub1")[0]
         assert entity.device_info is not None
-        assert (DOMAIN, "entry1_sub1") in entity.device_info["identifiers"]  # type: ignore[typeddict-item]
+        assert (DOMAIN, "entry1_sub1") in device_info_value(
+            entity.device_info, "identifiers"
+        )
 
     def test_subentry_id_stored(self, hass, mock_backend, subentry_data):
         """Entity stores subentry_id for internal use."""

@@ -5,7 +5,7 @@ from __future__ import annotations
 from unittest.mock import MagicMock
 
 import pytest
-from conftest import make_subentry_data
+from conftest import device_info_value, make_subentry_data
 
 from custom_components.danfoss_ally_gateway.const import DOMAIN
 from custom_components.danfoss_ally_gateway.coordinator import RoomCoordinator
@@ -81,7 +81,9 @@ class TestSwitchAttributes:
         _, entities = _make_entities(hass, mock_backend, subentry_data)
         switch = entities[0]
         assert switch.device_info is not None
-        assert (DOMAIN, "test_entry_test_sub") in switch.device_info["identifiers"]
+        assert (DOMAIN, "test_entry_test_sub") in device_info_value(
+            switch.device_info, "identifiers"
+        )
 
 
 # ── State ─────────────────────────────────────────────────────────────
