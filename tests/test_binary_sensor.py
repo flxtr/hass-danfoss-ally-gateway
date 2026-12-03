@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from conftest import device_info_value
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 
 from custom_components.danfoss_ally_gateway.binary_sensor import (
@@ -82,12 +83,17 @@ class TestBinarySensorDeviceInfo:
         _, entities = _make_entities(hass, mock_backend, subentry_data)
         for entity in entities:
             assert entity.device_info is not None
-            assert (DOMAIN, "entry1_sub1") in entity.device_info["identifiers"]  # type: ignore[typeddict-item]
+            assert (DOMAIN, "entry1_sub1") in device_info_value(
+                entity.device_info, "identifiers"
+            )
 
     def test_device_info_name(self, hass, mock_backend, subentry_data):
         """Device name follows 'Danfoss Ally <room_name>' pattern."""
         _, entities = _make_entities(hass, mock_backend, subentry_data)
-        assert entities[0].device_info["name"] == "Danfoss Ally Living Room"  # type: ignore[typeddict-item]
+        assert (
+            device_info_value(entities[0].device_info, "name")
+            == "Danfoss Ally Living Room"
+        )
 
     def test_subentry_id_stored(self, hass, mock_backend, subentry_data):
         """All entities store subentry_id for internal use."""

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from conftest import make_subentry_data, make_trv_state
+from conftest import device_info_value, make_subentry_data, make_trv_state
 from homeassistant.components.sensor import SensorStateClass
 from homeassistant.const import PERCENTAGE, EntityCategory
 
@@ -153,7 +153,9 @@ class TestSensorDeviceInfo:
         _, entities = _make_entities(hass, mock_backend, subentry_data)
         for entity in entities:
             assert entity.device_info is not None
-            assert (DOMAIN, "entry1_sub1") in entity.device_info["identifiers"]  # type: ignore[typeddict-item]
+            assert (DOMAIN, "entry1_sub1") in device_info_value(
+                entity.device_info, "identifiers"
+            )
 
     def test_subentry_id_stored(self, hass, mock_backend, subentry_data):
         """All entities store subentry_id for internal use."""
